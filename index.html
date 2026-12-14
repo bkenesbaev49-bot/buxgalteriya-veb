@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buxgalteriya Veb-Platforması</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Shep menyu -->
+    <aside class="sidebar">
+      <h2>Buxgalteriya</h2>
+      <nav>
+        <button class="nav-btn active" data-tab="dashboard">Bas bet</button>
+        <button class="nav-btn" data-tab="accounts">Esaplar rejesi</button>
+        <button class="nav-btn" data-tab="entries">Provodkalar</button>
+        <button class="nav-btn" data-tab="balance">Aylanma-saldo</button>
+        <button class="nav-btn" data-tab="migration">ETL Migraciya</button>
+        <button class="nav-btn" data-tab="audit">Audit jurnalı</button>
+      </nav>
+    </aside>
+
+    <!-- Oń jaq: tiykarǵı maydan -->
+    <main class="content">
+      <header class="topbar">
+        <h1 id="page-title">Bas bet</h1>
+      </header>
+
+      <section id="tab-dashboard" class="tab-panel active">
+        <p>Eski (legacy) desktop buxgalteriya sistemasın veb-platformaǵa kóshiriw saytı.</p>
+      </section>
+
+     <section id="tab-accounts" class="tab-panel">
+        <h3>Esaplar rejesi</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kod</th>
+              <th>Esap ataması</th>
+              <th>Túri</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-body"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-entries" class="tab-panel">
+        <h3>Jańa provodka qosıw</h3>
+        <form id="entry-form" class="entry-form">
+          <div class="form-row">
+            <label>
+              Sáne:
+              <input type="date" id="entry-date" required />
+            </label>
+
+            <label>
+              Debet (Dt):
+              <select id="entry-debit" required></select>
+            </label>
+
+            <label>
+              Kredit (Kt):
+              <select id="entry-credit" required></select>
+            </label>
+
+            <label>
+              Summa:
+              <input type="number" id="entry-amount" min="1" step="0.01" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="full-width">
+              Túsindirme / Hújjet:
+              <input type="text" id="entry-desc" placeholder="Mısalı: Tólem yamasa túsim" required />
+            </label>
+          </div>
+
+          <button type="submit" class="primary-btn">Provodkanı saqlaw</button>
+          <p id="entry-message" class="message"></p>
+        </form>
+
+        <h3>Provodkalar dizimi</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Sáne</th>
+              <th>Debet</th>
+              <th>Kredit</th>
+              <th>Summa</th>
+              <th>Túsindirme</th>
+            </tr>
+          </thead>
+          <tbody id="entries-body"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-balance" class="tab-panel">
+        <h3>Aylanma-saldo vedmostı</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kod</th>
+              <th>Esap ataması</th>
+              <th>Debet aylanısı</th>
+              <th>Kredit aylanısı</th>
+              <th>Aqırǵı saldo</th>
+            </tr>
+          </thead>
+          <tbody id="balance-body"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-migration" class="tab-panel">
+        <h3>ETL Migraciya (Eski bazadan kóshiriw)</h3>
+        <p class="migration-info">
+          Eski buxgalteriya sistemasınan alınǵan maǵlıwmatlardı tekserip, tazalap hám jańa sistemaǵa kóshiriw.
+        </p>
+        <button id="run-migration-btn" class="primary-btn">Migraciyanı baslaw</button>
+        <p id="migration-result" class="message"></p>
+
+        <h3>Eski bazadaǵı kiris maǵlıwmatlar</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sáne</th>
+              <th>Debet</th>
+              <th>Kredit</th>
+              <th>Summa</th>
+              <th>Túsindirme</th>
+            </tr>
+          </thead>
+          <tbody id="legacy-body"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-audit" class="tab-panel">
+        <p>Audit jurnalı bul jerde júritiledi.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
